@@ -308,7 +308,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5
         <p class="amp seq" style="--d:2.6s">&amp;</p>
         <h1 class="nm" data-type="2.9">Shilpi Pandey</h1>
         <p class="par seq" style="--d:4.1s">Daughter of <b>Mr. Ramesh Pandey</b> &amp; <b>Mrs. Maya Pandey</b></p>
-        <p class="inv seq" style="--d:4.6s">request the pleasure of your presence and blessings as they begin their journey together</p>
+        <p class="inv seq" style="--d:4.6s">Request the pleasure of your presence and blessings as we begin our journey together.</p>
       </div>
     </div>
   </div>
@@ -333,7 +333,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5
           <p class="sm2">Sachin &amp; Shilpi</p>
           <p class="pf month">February</p>
           <div class="dt"><span>Friday</span><b>05</b><span>2027</span></div>
-          <p class="sm2">Pheras at midnight</p>
+          <p class="sm2">Wedding</p>
           <p class="ven">Utsav Marriage Hall<br>Vidhyadhar Nagar, Jaipur</p>
         </div>
       </div>
@@ -373,21 +373,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5
   <div class="dots" data-dots="stCar"></div>
 </section>
 
-<!-- 5 · RECEPTION -->
-<section class="sec" id="recep">
-  <div class="rcp" id="rcp">
-    <div class="fl tl"><img data-a="roseB" alt=""></div><div class="fl br"><img data-a="roseP" alt=""></div>
-    <i class="sp" style="top:16%;left:22%;--d:0s"></i><i class="sp" style="top:24%;right:16%;--d:.8s"></i><i class="sp" style="top:52%;left:10%;--d:1.4s"></i><i class="sp" style="bottom:22%;right:24%;--d:.4s"></i><i class="sp" style="bottom:14%;left:30%;--d:1.9s"></i><i class="sp" style="top:40%;right:8%;--d:2.2s"></i>
-    <p class="eyebrow bi">An evening of celebration</p>
-    <h2 class="bi" style="--d:.1s">Grand Reception</h2>
-    <div class="orn bi" style="--d:.2s"><i></i></div>
-    <p class="big bi" style="--d:.3s">Friday, 5 February 2027</p>
-    <p class="bi" style="--d:.4s">9:00 PM onwards</p>
-    <p class="bi" style="--d:.5s">Utsav Marriage Hall<br>Vidhyadhar Nagar, Jaipur</p>
-  </div>
-</section>
-
-<!-- 6 · LOCATION -->
+<!-- 5 · LOCATION -->
 <section class="sec" id="loc">
   <p class="eyebrow bi">The venue</p>
   <h2 class="title bi" style="--d:.1s">Find Your Way</h2>
@@ -419,7 +405,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5
   </div>
 </section>
 
-<!-- 7 · CLOSING -->
+<!-- 6 · CLOSING -->
 <section class="sec" id="close">
   <img class="gz bi" data-a="gan" alt="Shri Ganesh">
   <h2 class="bi" style="--d:.1s">We can't wait to celebrate with you</h2>
@@ -446,9 +432,9 @@ const CONFIG = {
   ]
 };
 const EVENTS = [
-  { name:"Sangeet", day:"Thursday, 4 February 2027", time:"7:00 PM onwards", scene:"scS", icon:"music", dress:"Festive glam", sw:["#7a2b6e","#d4a64a","#1f6f78"] },
+  { name:"Sangeet", day:"Thursday, 4 February 2027", time:"7:00 PM onwards", scene:"scS", icon:"music", sw:["#7a2b6e","#d4a64a","#1f6f78"] },
   { name:"Haldi", day:"Friday, 5 February 2027", time:"11:00 AM", scene:"scH", icon:"marigold", dress:"Wear yellow", sw:["#f7c21c","#ffe27a","#f0a020"] },
-  { name:"Baraat &amp; Pheras", day:"Friday, 5 February 2027", time:"Baraat 5:00 PM · Pheras at midnight", scene:"scP", icon:"fire", dress:"Traditional", sw:["#a3182b","#d4a64a","#f3e3c3"] }
+  { name:"Baraat &amp; Pheras", day:"Friday, 5 February 2027", time:"Baraat 5:00 PM · Pheras at midnight", scene:"scP", icon:"fire", sw:["#a3182b","#d4a64a","#f3e3c3"] }
 ];
 /* ============================================ */
 
@@ -812,7 +798,7 @@ function buildCarousels(){
     <div class="scene" style="background-image:url(${A[e.scene]||""})"><div class="ic">${e.icon==="marigold"?`<img class="i-spin" src="${A.mgO||""}" alt="">`:IC[e.icon]}</div></div>
     <div class="body"><h3>${e.name}</h3>
       <p class="row">${IC.cal}${e.day}</p><p class="row">${IC.clock}${e.time}</p><p class="row">${IC.pin}Utsav Marriage Hall, Jaipur</p>
-      <div class="dress"><span class="sw">${e.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span><b>Dress code</b> · ${e.dress}</span></div></div></article>`);
+      ${e.dress?`<div class="dress"><span class="sw">${e.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span><b>Dress code</b> · ${e.dress}</span></div>`:""}</div></article>`);
   if(CONFIG.STORY.length>1){carousel("stCar",CONFIG.STORY,storyCard);}
   else{
     const c=$("#stCar");c.classList.add("single");c.innerHTML=storyCard(CONFIG.STORY[0]||{src:"",caption:"Our story",note:""});
